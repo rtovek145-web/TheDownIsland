@@ -1,10 +1,13 @@
 # Сборка
 bin/
 obj/
-artifacts/
 *.user
 *.suo
 .vs/
+
+# В репозиторий кладём только опубликованную сборку
+artifacts/*
+!artifacts/TheDownIsland/
 
 # Локальные кэши и временные файлы
 .scratch/

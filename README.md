@@ -27,7 +27,7 @@ dotnet run --project TheDownIsland\TheDownIsland.csproj -c Release
 dotnet publish TheDownIsland\TheDownIsland.csproj -c Release -r win-x64 --self-contained true -o artifacts\TheDownIsland
 ```
 
-Готовая сборка запускается из `artifacts\TheDownIsland\TheDownIsland.exe`.
+Готовая self-contained сборка лежит в репозитории в папке `artifacts/TheDownIsland` — запускается файлом `TheDownIsland.exe` (устанавливать .NET не требуется).
 
 ## Структура
 
