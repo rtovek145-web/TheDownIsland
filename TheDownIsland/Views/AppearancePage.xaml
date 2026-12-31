@@ -1,0 +1,152 @@
+<UserControl x:Class="TheDownIsland.Views.AppearancePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel MaxWidth="1080">
+        <TextBlock Text="Оформление" Style="{StaticResource H1}" />
+        <TextBlock Text="Тема, акцент, материал и живой фон островка. Изменения применяются сразу." Style="{StaticResource MutedText}" Margin="0,6,0,22" FontSize="13.5" />
+
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.08*" /><ColumnDefinition Width="16" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+
+            <!-- Живой предпросмотр -->
+            <Border Grid.Column="0" Style="{StaticResource Card}" Padding="18">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <Grid Grid.Row="0" Margin="2,0,2,12">
+                        <TextBlock Text="Предпросмотр" Style="{StaticResource H3}" />
+                        <TextBlock x:Name="PreviewModeText" Text="" Style="{StaticResource SmallText}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Grid.Row="1" x:Name="PreviewHost" Height="286" CornerRadius="20" Background="{DynamicResource PanelBg2}" ClipToBounds="True">
+                        <Grid>
+                            <Border x:Name="PreviewSurface" Margin="18" CornerRadius="24" BorderThickness="1" Padding="20">
+                                <Grid ClipToBounds="True">
+                                    <Ellipse x:Name="PreviewGlow1" Width="240" Height="240" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-110,-70,0" IsHitTestVisible="False">
+                                        <Ellipse.Effect><BlurEffect Radius="55" /></Ellipse.Effect>
+                                    </Ellipse>
+                                    <Ellipse x:Name="PreviewGlow2" Width="190" Height="190" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-70,0,0,-95" IsHitTestVisible="False">
+                                        <Ellipse.Effect><BlurEffect Radius="50" /></Ellipse.Effect>
+                                    </Ellipse>
+                                    <Grid>
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image Source="/Assets/logo.png" Width="30" Height="30" RenderOptions.BitmapScalingMode="HighQuality" />
+                                            <StackPanel Margin="9,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock x:Name="PreviewBrand" Text="THE DOWN ISLAND" FontSize="10" FontWeight="Bold" />
+                                                <TextBlock x:Name="PreviewSubBrand" Text="динамический островок" FontSize="9.5" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                                            <TextBlock x:Name="PreviewHeadline" Text="Всё важное — на поверхности" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="330" HorizontalAlignment="Left" />
+                                            <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                                <Border x:Name="PreviewPill" CornerRadius="16" Padding="11,7" BorderThickness="1">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock x:Name="PreviewPillGlyph" Style="{StaticResource Glyph}" Text="&#xE768;" FontSize="11" Margin="0,0,7,0" />
+                                                        <TextBlock x:Name="PreviewPillText" Text="Сейчас играет · Midnight Current" FontSize="11" FontWeight="SemiBold" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border x:Name="PreviewDot" Width="30" Height="30" CornerRadius="15" Margin="8,0,0,0">
+                                                    <TextBlock x:Name="PreviewDotGlyph" Style="{StaticResource Glyph}" Text="&#xE8D6;" FontSize="12" />
+                                                </Border>
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <TextBlock x:Name="PreviewFooter" Grid.Row="2" Text="12:00 · пятница" FontSize="11" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Тема и акцент -->
+            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="22">
+                <StackPanel>
+                    <TextBlock Text="Тема" Style="{StaticResource H3}" />
+                    <UniformGrid Columns="3" Margin="0,12,0,0">
+                        <RadioButton x:Name="ThemeDark" Style="{StaticResource ChoiceChip}" GroupName="ThemeMode" Tag="Dark" Checked="Theme_Checked" Content="Тёмная" Margin="0,0,4,0" />
+                        <RadioButton x:Name="ThemeLight" Style="{StaticResource ChoiceChip}" GroupName="ThemeMode" Tag="Light" Checked="Theme_Checked" Content="Светлая" Margin="4,0" />
+                        <RadioButton x:Name="ThemeSystem" Style="{StaticResource ChoiceChip}" GroupName="ThemeMode" Tag="System" Checked="Theme_Checked" Content="Как в системе" Margin="4,0,0,0" />
+                    </UniformGrid>
+                    <TextBlock Text="Акцентный цвет" Style="{StaticResource H3}" Margin="0,22,0,12" />
+                    <WrapPanel x:Name="AccentPanel" />
+                    <Border Background="{DynamicResource PanelBg2}" CornerRadius="12" Padding="12,10" Margin="0,18,0,0">
+                        <TextBlock x:Name="ThemeHint" Style="{StaticResource SmallText}" Text="Тёмная тема использует глубокий графитовый фон и мягкие контрасты." />
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="16" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{StaticResource Card}" Padding="22">
+                <StackPanel>
+                    <TextBlock Text="Материал островка" Style="{StaticResource H3}" />
+                    <TextBlock Text="Меняет плотность и оттенок стеклянной поверхности." Style="{StaticResource SmallText}" Margin="0,4,0,12" />
+                    <WrapPanel x:Name="MaterialPanel" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="22">
+                <StackPanel>
+                    <TextBlock Text="Фон островка" Style="{StaticResource H3}" />
+                    <TextBlock Text="Анимированный градиентный декор внутри панели. Не влияет на читаемость." Style="{StaticResource SmallText}" Margin="0,4,0,12" />
+                    <UniformGrid Columns="4">
+                        <RadioButton x:Name="BgNone" Style="{StaticResource ChoiceChip}" GroupName="BgFx" Tag="None" Checked="Bg_Checked" Content="Нет" Margin="0,0,4,0" />
+                        <RadioButton x:Name="BgAurora" Style="{StaticResource ChoiceChip}" GroupName="BgFx" Tag="Aurora" Checked="Bg_Checked" Content="Сияние" Margin="4,0" />
+                        <RadioButton x:Name="BgRain" Style="{StaticResource ChoiceChip}" GroupName="BgFx" Tag="Rain" Checked="Bg_Checked" Content="Дождь" Margin="4,0" />
+                        <RadioButton x:Name="BgWaves" Style="{StaticResource ChoiceChip}" GroupName="BgFx" Tag="Waves" Checked="Bg_Checked" Content="Волны" Margin="4,0,0,0" />
+                    </UniformGrid>
+                    <Grid Margin="0,20,0,0">
+                        <TextBlock Text="Выраженность фона" Style="{StaticResource H3}" VerticalAlignment="Center" />
+                        <TextBlock x:Name="IntensityValue" Text="60%" HorizontalAlignment="Right" Style="{StaticResource MutedText}" FontWeight="SemiBold" />
+                    </Grid>
+                    <Slider x:Name="IntensitySlider" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="False" Margin="0,8,0,0" ValueChanged="Intensity_Changed" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Border Style="{StaticResource Card}" Padding="22,20" Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="Форма и прозрачность" Style="{StaticResource H3}" Margin="0,0,0,10" />
+                <Grid Margin="0,8">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /><ColumnDefinition Width="54" /></Grid.ColumnDefinitions>
+                    <StackPanel><TextBlock Text="Непрозрачность" FontWeight="SemiBold" /><TextBlock Text="Насколько плотным будет фон панели" Style="{StaticResource SmallText}" /></StackPanel>
+                    <Slider x:Name="OpacitySlider" Grid.Column="1" Minimum="60" Maximum="100" ValueChanged="Opacity_Changed" VerticalAlignment="Center" Margin="8,0,14,0" />
+                    <TextBlock x:Name="OpacityValue" Grid.Column="2" Text="94%" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" />
+                </Grid>
+                <Grid Margin="0,8">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /><ColumnDefinition Width="54" /></Grid.ColumnDefinitions>
+                    <StackPanel><TextBlock Text="Размер островка" FontWeight="SemiBold" /><TextBlock Text="Масштаб текста, иконок и панелей — 80–140%" Style="{StaticResource SmallText}" /></StackPanel>
+                    <Slider x:Name="ScaleSlider" Grid.Column="1" Minimum="80" Maximum="140" ValueChanged="Scale_Changed" VerticalAlignment="Center" Margin="8,0,14,0" />
+                    <TextBlock x:Name="ScaleValue" Grid.Column="2" Text="100%" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" />
+                </Grid>
+                <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /><ColumnDefinition Width="54" /></Grid.ColumnDefinitions>
+                    <StackPanel><TextBlock Text="Скругление углов" FontWeight="SemiBold" /><TextBlock Text="От 16 до 32 пикселей" Style="{StaticResource SmallText}" /></StackPanel>
+                    <Slider x:Name="RadiusSlider" Grid.Column="1" Minimum="16" Maximum="32" ValueChanged="Radius_Changed" VerticalAlignment="Center" Margin="8,0,14,0" />
+                    <TextBlock x:Name="RadiusValue" Grid.Column="2" Text="24 px" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Padding="22,8" Margin="0,0,0,16">
+            <StackPanel>
+                <Grid Margin="0,10">
+                    <StackPanel><TextBlock Text="Тонкая обводка акцентом" FontWeight="SemiBold" /><TextBlock Text="Подсвечивает контур островка цветом темы" Style="{StaticResource SmallText}" /></StackPanel>
+                    <ToggleButton x:Name="OutlineSwitch" Style="{StaticResource SwitchStyle}" Tag="Outline" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+                <Border Height="1" Background="{DynamicResource Divider}" />
+                <Grid Margin="0,10">
+                    <StackPanel><TextBlock Text="Уменьшить движение" FontWeight="SemiBold" /><TextBlock Text="Отключает плавные переходы, волны и анимированный фон" Style="{StaticResource SmallText}" /></StackPanel>
+                    <ToggleButton x:Name="MotionSwitch" Style="{StaticResource SwitchStyle}" Tag="ReduceMotion" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+                <Border Height="1" Background="{DynamicResource Divider}" />
+                <Grid Margin="0,10">
+                    <StackPanel><TextBlock Text="Анимация при запуске" FontWeight="SemiBold" /><TextBlock Text="Мягкое появление островка при старте приложения" Style="{StaticResource SmallText}" /></StackPanel>
+                    <ToggleButton x:Name="StartupSwitch" Style="{StaticResource SwitchStyle}" Tag="StartupAnimation" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Button Style="{StaticResource SecondaryButton}" Click="Reset_Click" HorizontalAlignment="Left" Content="Сбросить оформление" />
+    </StackPanel>
+</UserControl>

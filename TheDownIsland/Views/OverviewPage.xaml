@@ -1,0 +1,111 @@
+<UserControl x:Class="TheDownIsland.Views.OverviewPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel MaxWidth="1080">
+        <TextBlock Text="Обзор" Style="{StaticResource H1}" />
+        <TextBlock x:Name="Subtitle" Text="Всё нужное — рядом, без лишних окон" Style="{StaticResource MutedText}" Margin="0,6,0,22" FontSize="13.5" />
+
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.5*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Приветствие и превью островка -->
+            <Border Grid.Column="0" Style="{StaticResource Card}" Padding="24">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <TextBlock x:Name="GreetingText" Text="Добрый день" FontFamily="{StaticResource DisplayFont}" FontSize="25" FontWeight="SemiBold" />
+                        <TextBlock x:Name="GreetingSub" Text="The Down Island работает в фоне и ждёт ваших действий." Style="{StaticResource MutedText}" Margin="0,8,0,0" FontSize="13" MaxWidth="390" HorizontalAlignment="Left" TextWrapping="Wrap" />
+                        <WrapPanel Margin="0,12,0,0">
+                            <Button x:Name="BtnAppearance" Style="{StaticResource PrimaryButton}" Click="Appearance_Click" Content="Оформление" Margin="0,0,10,8" />
+                            <Button x:Name="BtnShowIsland" Style="{StaticResource SecondaryButton}" Click="ShowIsland_Click" Content="Показать островок" Margin="0,0,0,8" />
+                        </WrapPanel>
+                    </StackPanel>
+                    <Border Grid.Column="1" x:Name="PreviewCard" Width="176" Height="150" CornerRadius="24" VerticalAlignment="Center" Padding="14" BorderThickness="1">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                            <StackPanel Orientation="Horizontal" Grid.Row="0">
+                                <Image Source="/Assets/logo.png" Width="26" Height="26" RenderOptions.BitmapScalingMode="HighQuality" />
+                                <StackPanel Margin="8,0,0,0">
+                                    <TextBlock x:Name="PreviewBrand" Text="THE DOWN ISLAND" FontSize="9.5" FontWeight="Bold" Foreground="White" />
+                                    <TextBlock x:Name="PreviewMode" Text="Graphite · Aurora" FontSize="9" Foreground="#99FFFFFF" />
+                                </StackPanel>
+                            </StackPanel>
+                            <TextBlock x:Name="PreviewTime" Grid.Row="1" Text="12:00" FontFamily="{StaticResource DisplayFont}" FontSize="36" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" />
+                            <TextBlock x:Name="PreviewDate" Grid.Row="2" Text="понедельник, 1 января" FontSize="10.5" Foreground="#BBFFFFFF" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Сейчас играет -->
+            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="22">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="СЕЙЧАС ИГРАЕТ" Style="{StaticResource SectionLabel}" />
+                    <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="0,12,0,12">
+                        <TextBlock x:Name="NowTitle" Text="Ничего не играет" Style="{StaticResource H2}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="NowArtist" Text="Включите музыку в любимом плеере — островок подхватит трек" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                        <TextBlock x:Name="NowState" Text="Ожидание медиасессии" Style="{StaticResource SmallText}" Margin="0,8,0,0" Foreground="{DynamicResource SubtleFg}" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal">
+                        <Button x:Name="BtnNowPlay" Style="{StaticResource SecondaryButton}" Click="NowPlay_Click" Padding="12,7">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="NowPlayGlyph" Style="{StaticResource Glyph}" Text="&#xE768;" FontSize="12" Margin="0,0,7,0" />
+                                <TextBlock x:Name="NowPlayText" Text="Слушать" FontSize="12.5" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnMedia" Style="{StaticResource GhostButton}" Click="Media_Click" Content="Все возможности →" Margin="8,0,0,0" Foreground="{DynamicResource Accent}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Системные показатели -->
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" /><ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{StaticResource SubCard}" Padding="15,14">
+                <StackPanel><TextBlock Text="БАТАРЕЯ" Style="{StaticResource SectionLabel}" /><TextBlock x:Name="StatBattery" Text="—" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold" Margin="0,6,0,2" /><TextBlock x:Name="StatBatterySub" Text="" Style="{StaticResource SmallText}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource SubCard}" Padding="15,14">
+                <StackPanel><TextBlock Text="СЕТЬ" Style="{StaticResource SectionLabel}" /><TextBlock x:Name="StatNet" Text="—" Style="{StaticResource H3}" Margin="0,8,0,3" TextTrimming="CharacterEllipsis" /><TextBlock x:Name="StatNetSub" Text="" Style="{StaticResource SmallText}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="4" Style="{StaticResource SubCard}" Padding="15,14">
+                <StackPanel><TextBlock Text="ГРОМКОСТЬ" Style="{StaticResource SectionLabel}" /><TextBlock x:Name="StatVolume" Text="—" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold" Margin="0,6,0,2" /><TextBlock x:Name="StatVolumeSub" Text="" Style="{StaticResource SmallText}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="6" Style="{StaticResource SubCard}" Padding="15,14">
+                <StackPanel><TextBlock Text="ПРОЦЕССОР" Style="{StaticResource SectionLabel}" /><TextBlock x:Name="StatCpu" Text="—" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold" Margin="0,6,0,2" /><TextBlock x:Name="StatCpuSub" Text="" Style="{StaticResource SmallText}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="8" Style="{StaticResource SubCard}" Padding="15,14">
+                <StackPanel><TextBlock Text="ПАМЯТЬ" Style="{StaticResource SectionLabel}" /><TextBlock x:Name="StatRam" Text="—" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold" Margin="0,6,0,2" /><TextBlock x:Name="StatRamSub" Text="" Style="{StaticResource SmallText}" /></StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Быстрые действия -->
+        <Border Style="{StaticResource Card}" Padding="22,20">
+            <StackPanel>
+                <TextBlock Text="Быстрые действия" Style="{StaticResource H2}" />
+                <UniformGrid Columns="4" Margin="0,14,0,0">
+                    <Button x:Name="BtnShot" Style="{StaticResource SecondaryButton}" Click="Shot_Click" Margin="0,0,8,0" Padding="14,13" HorizontalContentAlignment="Left">
+                        <StackPanel Orientation="Horizontal"><Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource AccentSoft}"><TextBlock Style="{StaticResource Glyph}" Text="&#xE722;" FontSize="18" Foreground="{DynamicResource Accent}" /></Border><StackPanel Margin="11,0,0,0" VerticalAlignment="Center"><TextBlock Text="Снимок экрана" FontWeight="SemiBold" /><TextBlock Text="Выделить область" Style="{StaticResource SmallText}" Margin="0,2,0,0" /></StackPanel></StackPanel>
+                    </Button>
+                    <Button x:Name="BtnFocus" Style="{StaticResource SecondaryButton}" Click="Focus_Click" Margin="4,0,4,0" Padding="14,13" HorizontalContentAlignment="Left">
+                        <StackPanel Orientation="Horizontal"><Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource AccentSoft}"><TextBlock Style="{StaticResource Glyph}" Text="&#xE916;" FontSize="18" Foreground="{DynamicResource Accent}" /></Border><StackPanel Margin="11,0,0,0" VerticalAlignment="Center"><TextBlock Text="Фокус" FontWeight="SemiBold" /><TextBlock Text="Таймер 25 минут" Style="{StaticResource SmallText}" Margin="0,2,0,0" /></StackPanel></StackPanel>
+                    </Button>
+                    <Button x:Name="BtnQuiet" Style="{StaticResource SecondaryButton}" Click="Quiet_Click" Margin="4,0,4,0" Padding="14,13" HorizontalContentAlignment="Left">
+                        <StackPanel Orientation="Horizontal"><Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource AccentSoft}"><TextBlock Style="{StaticResource Glyph}" Text="&#xE708;" FontSize="18" Foreground="{DynamicResource Accent}" /></Border><StackPanel Margin="11,0,0,0" VerticalAlignment="Center"><TextBlock Text="Тихий режим" FontWeight="SemiBold" /><TextBlock x:Name="QuietSub" Text="Уведомления включены" Style="{StaticResource SmallText}" Margin="0,2,0,0" /></StackPanel></StackPanel>
+                    </Button>
+                    <Button x:Name="BtnTest" Style="{StaticResource SecondaryButton}" Click="Test_Click" Margin="8,0,0,0" Padding="14,13" HorizontalContentAlignment="Left">
+                        <StackPanel Orientation="Horizontal"><Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource AccentSoft}"><TextBlock Style="{StaticResource Glyph}" Text="&#xE7E7;" FontSize="18" Foreground="{DynamicResource Accent}" /></Border><StackPanel Margin="11,0,0,0" VerticalAlignment="Center"><TextBlock Text="Проверить" FontWeight="SemiBold" /><TextBlock Text="Тест уведомления" Style="{StaticResource SmallText}" Margin="0,2,0,0" /></StackPanel></StackPanel>
+                    </Button>
+                </UniformGrid>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

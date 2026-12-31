@@ -1,0 +1,108 @@
+<UserControl x:Class="TheDownIsland.Views.IslandPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel MaxWidth="1080">
+        <TextBlock Text="Островок" Style="{StaticResource H1}" />
+        <TextBlock Text="Поведение плашки у верхнего края экрана: закрепление, перетаскивание, модули и реакция на курсор." Style="{StaticResource MutedText}" Margin="0,6,0,22" FontSize="13.5" />
+
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="16" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource Card}" Padding="22,8">
+                <StackPanel>
+                    <TextBlock Text="Поведение" Style="{StaticResource H3}" Margin="0,12,0,4" />
+                    <Grid Margin="0,10">
+                        <StackPanel><TextBlock Text="Поверх всех окон" FontWeight="SemiBold" /><TextBlock Text="Островок остаётся видимым даже над активными приложениями" Style="{StaticResource SmallText}" /></StackPanel>
+                        <ToggleButton x:Name="SwTopmost" Style="{StaticResource SwitchStyle}" Tag="AlwaysOnTop" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource Divider}" />
+                    <Grid Margin="0,10">
+                        <StackPanel><TextBlock Text="Раскрывать при наведении" FontWeight="SemiBold" /><TextBlock Text="Курсор над компактной плашкой раскрывает панель" Style="{StaticResource SmallText}" /></StackPanel>
+                        <ToggleButton x:Name="SwHover" Style="{StaticResource SwitchStyle}" Tag="ExpandOnHover" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource Divider}" />
+                    <Grid Margin="0,10">
+                        <StackPanel><TextBlock Text="Скрывать в полноэкранных приложениях" FontWeight="SemiBold" /><TextBlock Text="Игры, видеоплееры и презентации не перекрываются островком" Style="{StaticResource SmallText}" /></StackPanel>
+                        <ToggleButton x:Name="SwFullscreen" Style="{StaticResource SwitchStyle}" Tag="HideInFullscreen" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource Divider}" />
+                    <Grid Margin="0,10">
+                        <StackPanel><TextBlock Text="Приглушать при бездействии" FontWeight="SemiBold" /><TextBlock Text="Если вы не трогаете мышь и клавиатуру более 25 секунд, плашка становится полупрозрачной" Style="{StaticResource SmallText}" /></StackPanel>
+                        <ToggleButton x:Name="SwIdle" Style="{StaticResource SwitchStyle}" Tag="HideWhenIdle" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource Divider}" />
+                    <Grid Margin="0,10">
+                        <StackPanel><TextBlock Text="Показывать эквалайзер" FontWeight="SemiBold" /><TextBlock Text="Анимация столбиков в медиапанели во время воспроизведения" Style="{StaticResource SmallText}" /></StackPanel>
+                        <ToggleButton x:Name="SwWave" Style="{StaticResource SwitchStyle}" Tag="MusicWaveform" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="22">
+                <StackPanel>
+                    <TextBlock Text="Наведение и нажатие" Style="{StaticResource H3}" />
+                    <TextBlock Text="Что делать при клике по компактной плашке" Style="{StaticResource SmallText}" Margin="0,4,0,10" />
+                    <UniformGrid Columns="2">
+                        <RadioButton x:Name="ClickPin" Style="{StaticResource ChoiceChip}" GroupName="ClickAction" Tag="Pin" Checked="Click_Checked" Content="Закрепить и раскрыть" Margin="0,0,4,0" />
+                        <RadioButton x:Name="ClickCenter" Style="{StaticResource ChoiceChip}" GroupName="ClickAction" Tag="OpenCenter" Checked="Click_Checked" Content="Открыть центр" Margin="4,0,0,0" />
+                    </UniformGrid>
+
+                    <Grid Margin="0,20,0,0">
+                        <TextBlock Text="Задержка раскрытия при наведении" FontWeight="SemiBold" FontSize="12.5" />
+                        <TextBlock x:Name="HoverVal" Text="110 мс" HorizontalAlignment="Right" Foreground="{DynamicResource MutedFg}" FontSize="12.5" />
+                    </Grid>
+                    <Slider x:Name="HoverSlider" Minimum="0" Maximum="600" Margin="0,6,0,0" ValueChanged="Hover_Changed" />
+
+                    <Grid Margin="0,16,0,0">
+                        <TextBlock Text="Задержка сворачивания" FontWeight="SemiBold" FontSize="12.5" />
+                        <TextBlock x:Name="CollapseVal" Text="650 мс" HorizontalAlignment="Right" Foreground="{DynamicResource MutedFg}" FontSize="12.5" />
+                    </Grid>
+                    <Slider x:Name="CollapseSlider" Minimum="100" Maximum="2000" Margin="0,6,0,0" ValueChanged="Collapse_Changed" />
+
+                    <TextBlock Text="Привязка к экрану" FontWeight="SemiBold" FontSize="12.5" Margin="0,18,0,8" />
+                    <UniformGrid Columns="3">
+                        <RadioButton x:Name="DockCenter" Style="{StaticResource ChoiceChip}" GroupName="Dock" Tag="Center" Checked="Dock_Checked" Content="По центру" Margin="0,0,4,0" />
+                        <RadioButton x:Name="DockLeft" Style="{StaticResource ChoiceChip}" GroupName="Dock" Tag="Left" Checked="Dock_Checked" Content="Слева" Margin="4,0" />
+                        <RadioButton x:Name="DockRight" Style="{StaticResource ChoiceChip}" GroupName="Dock" Tag="Right" Checked="Dock_Checked" Content="Справа" Margin="4,0,0,0" />
+                    </UniformGrid>
+
+                    <Grid Margin="0,18,0,0">
+                        <TextBlock Text="Смещение по горизонтали" FontWeight="SemiBold" FontSize="12.5" />
+                        <TextBlock x:Name="OffsetXVal" Text="0 px" HorizontalAlignment="Right" Foreground="{DynamicResource MutedFg}" FontSize="12.5" />
+                    </Grid>
+                    <Slider x:Name="OffsetXSlider" Minimum="-400" Maximum="400" Margin="0,6,0,0" ValueChanged="OffsetX_Changed" />
+
+                    <Grid Margin="0,16,0,0">
+                        <TextBlock Text="Отступ от верхнего края" FontWeight="SemiBold" FontSize="12.5" />
+                        <TextBlock x:Name="OffsetYVal" Text="6 px" HorizontalAlignment="Right" Foreground="{DynamicResource MutedFg}" FontSize="12.5" />
+                    </Grid>
+                    <Slider x:Name="OffsetYSlider" Minimum="2" Maximum="200" Margin="0,6,0,0" ValueChanged="OffsetY_Changed" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Border Style="{StaticResource Card}" Padding="22" Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="Модули островка" Style="{StaticResource H3}" />
+                <TextBlock Text="Отключённые вкладки исчезают из верхней панели островка. Настройки и данные при этом сохраняются." Style="{StaticResource SmallText}" Margin="0,4,0,12" />
+                <UniformGrid Columns="3">
+                    <Border Style="{StaticResource SubCard}" Margin="0,0,6,6"><Grid><StackPanel><TextBlock Text="Медиаплеер" FontWeight="SemiBold" /><TextBlock Text="Трек, обложка, управление" Style="{StaticResource SmallText}" Margin="0,2,0,0" /></StackPanel><ToggleButton x:Name="ModMedia" Style="{StaticResource SwitchStyle}" Tag="ModuleMedia" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" /></Grid></Border>
+                    <Border Style="{StaticResource SubCard}" Margin="6,0,6,6"><Grid><StackPanel><TextBlock Text="Система и время" FontWeight="SemiBold" /><TextBlock Text="Часы, батарея, сеть, ЦП, память" Style="{StaticResource SmallText}" Margin="0,2,0,0" /></StackPanel><ToggleButton x:Name="ModDashboard" Style="{StaticResource SwitchStyle}" Tag="ModuleDashboard" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" /></Grid></Border>
+                    <Border Style="{StaticResource SubCard}" Margin="6,0,0,6"><Grid><StackPanel><TextBlock Text="Заметки" FontWeight="SemiBold" /><TextBlock Text="Быстрые записи и редактор" Style="{StaticResource SmallText}" Margin="0,2,0,0" /></StackPanel><ToggleButton x:Name="ModNotes" Style="{StaticResource SwitchStyle}" Tag="ModuleNotes" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" /></Grid></Border>
+                    <Border Style="{StaticResource SubCard}" Margin="0,6,6,0"><Grid><StackPanel><TextBlock Text="Быстрые действия" FontWeight="SemiBold" /><TextBlock Text="Снимок, фокус, тихий режим" Style="{StaticResource SmallText}" Margin="0,2,0,0" /></StackPanel><ToggleButton x:Name="ModQuick" Style="{StaticResource SwitchStyle}" Tag="ModuleQuick" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" /></Grid></Border>
+                    <Border Style="{StaticResource SubCard}" Margin="6,6,6,0"><Grid><StackPanel><TextBlock Text="Буфер обмена" FontWeight="SemiBold" /><TextBlock Text="Последние скопированные записи" Style="{StaticResource SmallText}" Margin="0,2,0,0" /></StackPanel><ToggleButton x:Name="ModClipboard" Style="{StaticResource SwitchStyle}" Tag="ModuleClipboard" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" /></Grid></Border>
+                    <Border Style="{StaticResource SubCard}" Margin="6,6,0,0"><Grid><StackPanel><TextBlock Text="Команды" FontWeight="SemiBold" /><TextBlock Text="Поиск действий и переходов" Style="{StaticResource SmallText}" Margin="0,2,0,0" /></StackPanel><ToggleButton x:Name="ModCommands" Style="{StaticResource SwitchStyle}" Tag="ModuleCommands" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" /></Grid></Border>
+                </UniformGrid>
+            </StackPanel>
+        </Border>
+
+        <Border Background="{DynamicResource PanelBg2}" CornerRadius="14" Padding="16,12" Margin="0,0,0,16">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Style="{StaticResource Glyph}" Text="&#xE7C9;" FontSize="16" Foreground="{DynamicResource Accent}" Margin="0,0,10,0" />
+                <TextBlock Style="{StaticResource SmallText}" VerticalAlignment="Center" Text="Островок можно перетаскивать мышью за шапку или компактную плашку — позиция сохраняется. Глобальные клавиши и действия вкладок настраиваются в соответствующих разделах." />
+            </StackPanel>
+        </Border>
+
+        <Button Style="{StaticResource SecondaryButton}" Click="Reset_Click" HorizontalAlignment="Left" Content="Сбросить поведение островка" />
+    </StackPanel>
+</UserControl>

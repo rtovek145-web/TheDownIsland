@@ -1,0 +1,94 @@
+<UserControl x:Class="TheDownIsland.Views.NotificationsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel MaxWidth="1080">
+        <TextBlock Text="Уведомления" Style="{StaticResource H1}" />
+        <TextBlock Text="Карточки событий в островке: собственные напоминания, действия приложения и, при разрешении Windows, системный журнал уведомлений." Style="{StaticResource MutedText}" Margin="0,6,0,22" FontSize="13.5" />
+
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="16" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource Card}" Padding="22,8">
+                <StackPanel>
+                    <TextBlock Text="Карточки в островке" Style="{StaticResource H3}" Margin="0,12,0,12" />
+                    <Grid Margin="0,4,0,10">
+                        <StackPanel><TextBlock Text="Время показа" FontWeight="SemiBold" /><TextBlock Text="Сколько секунд карточка остаётся на экране (если не наведён курсор)" Style="{StaticResource SmallText}" /></StackPanel>
+                        <TextBlock x:Name="SecondsValue" Text="5 с" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource Accent}" />
+                    </Grid>
+                    <Slider x:Name="SecondsSlider" Minimum="3" Maximum="20" TickFrequency="1" ValueChanged="Seconds_Changed" />
+                    <Border Height="1" Background="{DynamicResource Divider}" Margin="0,14,0,0" />
+                    <Grid Margin="0,10">
+                        <StackPanel><TextBlock Text="Звуковой сигнал" FontWeight="SemiBold" /><TextBlock Text="Короткий системный звук при появлении карточки" Style="{StaticResource SmallText}" /></StackPanel>
+                        <ToggleButton x:Name="SwSound" Style="{StaticResource SwitchStyle}" Tag="NotificationSound" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource Divider}" />
+                    <Grid Margin="0,10">
+                        <StackPanel><TextBlock Text="Снимок экрана" FontWeight="SemiBold" /><TextBlock Text="Карточка с кнопкой «Открыть папку» после сохранения снимка" Style="{StaticResource SmallText}" /></StackPanel>
+                        <ToggleButton x:Name="SwScreenshot" Style="{StaticResource SwitchStyle}" Tag="NotifyScreenshot" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource Divider}" />
+                    <Grid Margin="0,10">
+                        <StackPanel><TextBlock Text="Буфер обмена" FontWeight="SemiBold" /><TextBlock Text="Новые скопированные записи (может быть часто)" Style="{StaticResource SmallText}" /></StackPanel>
+                        <ToggleButton x:Name="SwClipboard" Style="{StaticResource SwitchStyle}" Tag="NotifyClipboard" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource Divider}" />
+                    <Grid Margin="0,10">
+                        <StackPanel><TextBlock Text="Смена трека" FontWeight="SemiBold" /><TextBlock Text="Название и исполнитель при смене композиции" Style="{StaticResource SmallText}" /></StackPanel>
+                        <ToggleButton x:Name="SwTrackChange" Style="{StaticResource SwitchStyle}" Tag="NotifyTrackChange" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource Divider}" />
+                    <Grid Margin="0,10">
+                        <StackPanel><TextBlock Text="Завершение фокуса" FontWeight="SemiBold" /><TextBlock Text="Напоминание сделать перерыв после сессии" Style="{StaticResource SmallText}" /></StackPanel>
+                        <ToggleButton x:Name="SwFocus" Style="{StaticResource SwitchStyle}" Tag="NotifyFocus" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource Divider}" />
+                    <Grid Margin="0,10">
+                        <StackPanel><TextBlock Text="Напоминания" FontWeight="SemiBold" /><TextBlock Text="Карточка с кнопками «Отложить 10 мин» и «Готово»" Style="{StaticResource SmallText}" /></StackPanel>
+                        <ToggleButton x:Name="SwReminders" Style="{StaticResource SwitchStyle}" Tag="NotifyReminders" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource Divider}" />
+                    <Grid Margin="0,10">
+                        <StackPanel><TextBlock Text="Скрывать текст уведомлений" FontWeight="SemiBold" /><TextBlock Text="Показывать только источник и заголовок — удобно при демонстрации экрана" Style="{StaticResource SmallText}" /></StackPanel>
+                        <ToggleButton x:Name="SwHideText" Style="{StaticResource SwitchStyle}" Tag="HideNotificationText" Click="Switch_Click" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource Divider}" Margin="0,4,0,0" />
+                    <Button x:Name="BtnTest" Style="{StaticResource SecondaryButton}" Click="Test_Click" Content="Показать тестовое уведомление" HorizontalAlignment="Left" Margin="0,12,0,12" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Column="2">
+                <Border Style="{StaticResource Card}" Padding="22" Margin="0,0,0,16">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Margin="0,0,66,0">
+                                <TextBlock Text="Системные уведомления Windows" Style="{StaticResource H3}" />
+                                <TextBlock Text="Показывать в островке новые тосты приложений из системного журнала" Style="{StaticResource SmallText}" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <ToggleButton x:Name="SwSystem" Style="{StaticResource SwitchStyle}" Click="System_Click" HorizontalAlignment="Right" VerticalAlignment="Top" />
+                        </Grid>
+                        <Border Background="{DynamicResource PanelBg2}" CornerRadius="12" Padding="13,11" Margin="0,14,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse x:Name="SysDot" Width="8" Height="8" Fill="{DynamicResource SubtleFg}" VerticalAlignment="Center" Margin="0,0,9,0" />
+                                <TextBlock x:Name="SysStatus" Text="Не подключено" FontSize="12.5" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                        <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                            <Button x:Name="BtnRequest" Style="{StaticResource SecondaryButton}" Click="Request_Click" Content="Запросить доступ" Padding="14,8" />
+                            <Button Style="{StaticResource SecondaryButton}" Click="OpenWindowsSettings_Click" Content="Параметры Windows" Padding="14,8" Margin="8,0,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="{DynamicResource PanelBg2}" CornerRadius="16" Padding="18,15">
+                    <StackPanel>
+                        <TextBlock Text="Что важно знать" FontWeight="SemiBold" FontSize="13" />
+                        <TextBlock Style="{StaticResource SmallText}" Margin="0,7,0,0" Text="• Доступ к журналу уведомлений выдаёт Windows. Если система отказала, включите разрешение в разделе «Параметры Windows → Система → Уведомления»." />
+                        <TextBlock Style="{StaticResource SmallText}" Margin="0,6,0,0" Text="• The Down Island показывает копию уведомления в островке, но не может скрыть штатный баннер Windows: для этого нужны методы, которые сторонние приложения не контролируют." />
+                        <TextBlock Style="{StaticResource SmallText}" Margin="0,6,0,0" Text="• В тихом режиме системные карточки не показываются. Напоминания и критические события приложения отображаются всегда." />
+                        <TextBlock Style="{StaticResource SmallText}" Margin="0,6,0,0" Text="• Уже существующие уведомления при первом подключении не показываются повторно — отслеживаются только новые." />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</UserControl>
